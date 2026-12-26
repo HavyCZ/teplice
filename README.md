@@ -1,6 +1,6 @@
 # Teplice kolem roku 1900
 
-Otáčivý model Teplic a Šanova kolem roku 1900 a určování starých fotografií: https://havycz.github.io/teplice/
+Otáčivý model Teplic a Šanova kolem roku 1900, starší podoba města v letech 1793 a kolem 1860 a určování starých fotografií: https://havycz.github.io/teplice/
 
 Model není přesná rekonstrukce. Výšky, střechy a barvy většiny domů jsou odhad.
 

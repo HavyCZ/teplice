@@ -8,7 +8,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 button{font:inherit;font-size:15px;min-height:40px;padding:6px 13px;border:1px solid #9aa3a3;border-radius:4px;background:#fff;color:inherit;cursor:pointer}button:hover{background:#e8ecea}button.on{background:#2f4f5b;color:#fff;border-color:#2f4f5b}select{font:inherit;font-size:15px;min-height:40px;padding:6px 10px;border:1px solid #2f4f5b;border-radius:4px;background:#2f4f5b;color:#fff;cursor:pointer}select option{background:#fff;color:#23282b}select:focus-visible,button:focus-visible{outline:3px solid #b5651d}
 #sip{position:absolute;right:16px;bottom:16px;display:grid;grid-template-columns:repeat(3,44px);gap:5px;user-select:none;-webkit-user-select:none;touch-action:none}#sip button{min-height:44px;padding:0;background:#f7f4ece0;font-size:17px;touch-action:none}#dole{right:180px!important}
 #leg{display:none;right:16px;top:16px;max-width:310px;font-size:14px}#leg i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px}
-#pop{position:absolute;inset:0;overflow:hidden;pointer-events:none}#pop div{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;font-size:13px;line-height:1.15;text-shadow:0 0 3px #f7f4ec,0 0 3px #f7f4ec,0 0 4px #f7f4ec,0 0 5px #f7f4ec;will-change:transform}
+#pop{position:absolute;inset:0;overflow:hidden;pointer-events:none}#pop div{position:absolute;left:0;top:0;opacity:.6;white-space:nowrap;text-align:center;font-size:13px;line-height:1.15;text-shadow:0 0 3px #f7f4ec,0 0 3px #f7f4ec,0 0 4px #f7f4ec,0 0 5px #f7f4ec;will-change:transform}
 #pop small{display:block;font-size:11px;color:#4a5356}#pop .b{font-weight:600;color:#6b2413}#pop .n{font:600 16px/1.1 Georgia,serif}#pop .p2{font:italic 15px/1.1 Georgia,serif;color:#2f5130}#pop .u{color:#23343b}#pop .c{font-size:12px;color:#6b2413}
 @media(max-width:640px){#dole{right:16px!important;max-width:calc(100% - 32px)!important}#sip{bottom:var(--sb,230px);right:10px;grid-template-columns:repeat(3,42px)}#nad p{display:none}#nad{padding:8px 12px}h1{font-size:17px;margin:0}#leg{top:60px;left:16px;right:auto}#dole{padding:8px;gap:6px}button{padding:4px 8px;font-size:13px}select{font-size:16px;flex:1 1 100%}#pop div{font-size:11px}#pop .n{font-size:13px}#pop small{font-size:10px}}
 #nacti{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);background:#f7f4ec;border-radius:6px;padding:14px 20px;font-size:17px;max-width:90%}
@@ -50,20 +50,21 @@ button{font:inherit;font-size:15px;min-height:40px;padding:6px 13px;border:1px s
 <div id="pruh" hidden role="status"><span id="pt"></span><button id="pk">Zpět</button></div><div id="lup" hidden><img alt="Zvětšená fotografie"></div>
 <div id="zd" hidden role="dialog" aria-label="O modelu a zdroje"><div class="hl"><h2>O modelu a zdroje</h2><button id="zz">Zavřít</button></div>
 <p>Model ukazuje Teplice a Šanov přibližně kolem roku 1900. Není to přesná rekonstrukce: vybraná místa jsou postavená podle fotek, ostatní domy jen podle obrysů na plánech a jejich výšky, střechy a barvy jsou odhad. Okolí hotelu Neptun vychází z plánu z roku 1860 a z fotek z různých let.</p>
+<p><b>Starší doby:</b> rok 1793 je podle plánu města nakresleného po požáru („Plan von der Stadt Teplitz nach dem Brande am 1ten Juni im Jahre 1793“), doba kolem roku 1860 podle plánu „Plan von Teplitz und Schönau“. Doložené jsou jen půdorysy domů, ulice a voda. Výšky, střechy a stromy jsou odhad. Terén je ve všech dobách stejný. Fotky se umisťují do modelu z roku 1900.</p>
 <p><b>Staré plány města:</b> Situationsplan von der Badestadt Teplitz-Schönau (Holub, asi 1895–1918) a plán Kohut–Líčka (asi 1882). © Univerzita Karlova, Přírodovědecká fakulta, Mapová sbírka, www.mapovasbirka.cz. Jen pro nekomerční, vědecké nebo vzdělávací použití.</p>
 <p><b>Trnovany:</b> důlní mapa z roku 1898, Moravská zemská knihovna.</p>
 <p><b>Terén a kontrola polohy:</b> Základní topografická mapa a Ortofoto ČR, © ČÚZK, www.cuzk.gov.cz, licence CC BY 4.0, upraveno.</p>
 <p id="zs">Stránka nic neodesílá. Uložené odpovědi zůstávají jen ve vašem prohlížeči, dokud je sami nezkopírujete a nevložíte do komentáře.</p></div>
 <script src="nastaveni.js"></script><script type="module">
 const $=i=>document.getElementById(i),cv=$('c'),gl=cv.getContext('webgl2',{antialias:true}),FOTKY=[5, 7, 10, 42, 50, 74, 82, 110, 120, 121, 126, 128, 131, 135, 137, 138, 140, 142, 147, 151, 153, 155, 159, 172, 173, 178, 179, 180, 190, 191, 199, 204, 206, 208, 212, 215, 226, 227, 228, 231, 234, 235, 237, 254, 258, 260, 281, 294, 328, 355, 357, 364, 370, 374, 376, 377, 392, 404, 428, 436, 437, 438, 439, 481, 494, 496, 499, 500, 502, 508, 515, 516, 526, 528, 536, 537, 538, 539, 544, 548, 550, 563, 564, 566, 568, 570, 577, 587, 592, 599, 600, 601, 602, 603, 605, 606, 609, 615, 618, 620, 621, 627, 630, 631, 634, 636, 639, 640, 641, 649, 654, 656, 658, 659, 660, 661, 663, 667, 675, 676, 684, 722, 768, 792, 794, 940, 3271, 3272, 3278, 3279, 3280],NAC=[];
-const nacti=async()=>{const [a,b]=await Promise.all([fetch('data/mesto.json'),fetch('data/model.bin')]);if(!a.ok||!b.ok)throw 0;const D=await a.json(),n=D.n,t=n/3;
-const cel=+b.headers.get('content-length')||0,r=b.body.getReader(),ks=[];let v=0;for(;;){const{done,value}=await r.read();if(done)break;ks.push(value);v+=value.length;if(cel)$('nacti').textContent='Načítám model… '+Math.min(99,Math.round(v/cel*100))+' %'}
+const nacti=async(j='mesto',d='model')=>{const [a,b]=await Promise.all([fetch(`data/${j}.json`),fetch(`data/${d}.bin`)]);if(!a.ok||!b.ok)throw 0;const D=await a.json(),n=D.n,t=n/3;
+const cel=+b.headers.get('content-length')||0,r=b.body.getReader(),ks=[];let v=0;for(;;){const{done,value}=await r.read();if(done)break;ks.push(value);v+=value.length;if(cel&&$('nacti'))$('nacti').textContent='Načítám model… '+Math.min(99,Math.round(v/cel*100))+' %'}
 const o=new Uint8Array(await new Response(new Blob(ks).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 const p=new Int16Array(n*4),nn=new Int8Array(n*4),m=new Uint8Array(n*4);let q=0;
 for(let i=0;i<3;i++){let s=0;for(let k=0;k<n;k++){s+=o[q+k]|o[q+n+k]<<8;p[k*4+i]=s}q+=2*n}
 for(let i=0;i<3;i++){let s=0;for(let k=0;k<t;k++){s+=o[q+k];nn[k*12+i]=nn[k*12+4+i]=nn[k*12+8+i]=s}q+=t}
 for(let i=0;i<3;i++){for(let k=0;k<t;k++)m[k*12+i]=m[k*12+4+i]=m[k*12+8+i]=o[q+k];q+=t}
-return{GZ:D.gz,PG:D.pg,PO:D.po,M:{p,nn,m,n,W:D.W,H:D.H}}};
+return{GZ:D.gz,PG:D.pg,PO:D.po,D,M:{p,nn,m,n,W:D.W,H:D.H}}};
 const {GZ,PG,PO,M}=await nacti().catch(e=>{$('nacti').textContent='Model se nepodařilo načíst. Zkuste stránku obnovit, nebo ji otevřete v novějším prohlížeči.';throw e});$('nacti').remove();
 
 if(!gl)$('nad').innerHTML='<h1>Model se nepodařilo zobrazit</h1><p>Otevřete stránku v novějším prohlížeči.</p>';
@@ -184,4 +185,26 @@ fetch(SRV+'?pocty',{signal:AbortSignal.timeout(8000)}).then(r=>r.json()).then(p=
 $('fk').onclick=async()=>{const ch=SRV?chybi():0;if(!SRV&&slozit())uloz();const t=FOTKY.filter(c=>ul[c]&&(!SRV||ch.includes(String(c)))).map(c=>ul[c]).join('\n\n');$('fr').value=t;$('fr').hidden=false;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{$('fr').select();try{ok=document.execCommand('copy')}catch{}}
 $('ks').textContent=ok?'Zkopírováno. Teď text vložte do komentáře pod příspěvek ve skupině.':'Označte text dole, zkopírujte ho a vložte do komentáře.';$('fr').scrollIntoView({block:'nearest'})};
 onhashchange=zHash;zHash();
+
+// přepínač času: rok 1900 je v tomto souboru, další doby se načtou ze samostatného souboru až po přepnutí
+{const DOBY=[["1793", "1793"], ["1860", "1860"]],ULOZ={},NAZEV=$('nad').querySelector('h1'),POPIS=$('nad').querySelector('p'),SEL=$('mi');let ted='1900',ceka=0,PL0=0;
+const st=document.createElement('style');st.textContent='#doba{display:flex;gap:6px;align-items:center;margin-top:8px}#doba button{min-height:36px;padding:3px 12px}#doba small{font-size:13px}@media(max-width:640px){#leg{top:104px!important}#nad{max-width:none!important}#doba{margin-top:5px;gap:4px}#doba button{padding:3px 8px;font-size:14px}#doba small{display:none}}';st.textContent+='body:has(#fo:not([hidden])) #doba{display:none}';document.head.append(st);
+const bx=document.createElement('div');bx.id='doba';bx.setAttribute('role','group');bx.setAttribute('aria-label','Doba');bx.innerHTML='<small>Doba:</small>';const kn={};
+for(const[r,n]of[...DOBY,['1900','1900']]){const b=document.createElement('button');b.textContent=n;b.onclick=()=>prepni(r);kn[r]=b;bx.append(b)}$('nad').append(bx);
+const barva=()=>{for(const r in kn){kn[r].classList.toggle('on',r==ted);kn[r].setAttribute('aria-pressed',r==ted)}};barva();
+const tex=()=>[1,3].map(i=>{gl.activeTexture(gl.TEXTURE0+i);const t=gl.getParameter(gl.TEXTURE_BINDING_2D);gl.activeTexture(gl.TEXTURE0);return t});
+const legenda=$('leg').innerHTML,volby=[...SEL.options].map(o=>[o.value,o.textContent]);
+const nahraj=async r=>{const[x,...im]=await Promise.all([nacti(r,r),...['zem','okoli'].map(async k=>{const i=new Image();i.src=`data/${r}_${k}.jpg`;await i.decode();return i})]),d=x.D;
+ return{gz:d.gz,m:x.M,po:d.po,h:d.h,p:d.p,l:d.l,v:d.v,vw:d.vw,im}};
+const textura=i=>{const t=gl.createTexture(),mx=gl.getParameter(gl.MAX_TEXTURE_SIZE),mk=mx/Math.max(i.width,i.height);let z=i;if(mk<1){z=document.createElement('canvas');z.width=i.width*mk|0;z.height=i.height*mk|0;z.getContext('2d').drawImage(i,0,0,z.width,z.height)}gl.activeTexture(gl.TEXTURE0+1);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,z);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const a=gl.getExtension('EXT_texture_filter_anisotropic');if(a)gl.texParameterf(gl.TEXTURE_2D,a.TEXTURE_MAX_ANISOTROPY_EXT,8);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);gl.activeTexture(gl.TEXTURE0);return t};
+const prepni=async r=>{if(r==ted||ceka)return;ceka=1;const b=kn[r],n=b.textContent;b.textContent='Načítám…';try{
+ if(!ULOZ['1900']){while(tex().some(t=>!t))await new Promise(f=>setTimeout(f,80));ULOZ['1900']={gz:[...GZ],m:{n:M.n,W:M.W,H:M.H,p:M.p,nn:M.nn,m:M.m},po:[...PO],h:NAZEV.textContent,p:POPIS.textContent,l:legenda,v:volby,vw:{...VW},tx:tex()}}
+ const d=ULOZ[r]=ULOZ[r]||await nahraj(r);if(d.im){d.tx=d.im.map(textura);d.im=null}
+ const z0=zem(cam.t[0],cam.t[1]);GZ.splice(0,GZ.length,...d.gz);cam.t[2]+=zem(cam.t[0],cam.t[1])-z0;
+ for(let i=0;i<3;i++){const o=gl.getVertexAttrib(i,gl.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING);if(o)gl.deleteBuffer(o)}vb(d.m.p,0,4,gl.SHORT,false,8);vb(d.m.nn,1,3,gl.BYTE,true,4);vb(d.m.m,2,4,gl.UNSIGNED_BYTE,false,4);M.n=d.m.n;
+ d.tx.forEach((t,i)=>{gl.activeTexture(gl.TEXTURE1+2*i);gl.bindTexture(gl.TEXTURE_2D,t)});gl.activeTexture(gl.TEXTURE0);stin();
+ PO.splice(0,PO.length,...d.po);$('pop').textContent='';el.splice(0,el.length,...PO.map(l=>{const e=document.createElement('div');e.className=l[0]=='p'?'p2':l[0];e.textContent=l[4];if(l[5]){const s=document.createElement('small');s.textContent=l[5];e.append(s)}$('pop').append(e);return e}));
+ poradi.splice(0,poradi.length,...PO.map((l,i)=>i).sort((a,b)=>'nbpuc'.indexOf(PO[a][0])-'nbpuc'.indexOf(PO[b][0])));roz=null;
+ const v=SEL.value;SEL.replaceChildren(...d.v.map(([a,t])=>new Option(t,a)));SEL.value=d.v.some(o=>o[0]==v)?v:'';for(const k in VW)delete VW[k];Object.assign(VW,d.vw);NAZEV.textContent=d.h;document.title=d.h+' – model města';if(ted=='1900')PL0=PL;PL=r=='1900'?PL0:0;$('bp').hidden=r!='1900';POPIS.textContent=d.p;$('leg').innerHTML=d.l;ted=r}
+catch(e){console.error(e);POPIS.textContent='Tuhle dobu se nepodařilo načíst. Zkuste to prosím znovu.'}b.textContent=n;ceka=0;barva();misto();go()};const na1900=async()=>{while(ceka)await new Promise(f=>setTimeout(f,100));prepni('1900')};$('ur').addEventListener('click',na1900);addEventListener('hashchange',na1900)}
 </script></html>
